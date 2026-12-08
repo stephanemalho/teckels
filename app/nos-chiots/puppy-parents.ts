@@ -3,7 +3,7 @@ export type PuppyParentProfile = {
     name: string;
     image: string;
     description: string;
-    href: string;
+    href?: string;
 };
 
 function getReproductorAnchorId(name: string) {
@@ -65,14 +65,12 @@ export const puppyParentProfilesByLabel: Record<string, PuppyParentProfile[]> = 
             name: "Joy",
             image: "/joy-face-grass.webp",
             description: "Femelle teckel naine exotique · 5,5 kg",
-            href: `/nos-reproducteurs#${getReproductorAnchorId("JOY")}`,
         },
         {
             role: "Père",
             name: "Pixel",
             image: "/pixel-sitting-grass.webp",
             description: "Mâle teckel nain exotique · 6 kg",
-            href: `/nos-reproducteurs#${getReproductorAnchorId("PIXEL")}`,
         },
     ],
 };

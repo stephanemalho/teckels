@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
 import { PuppyGallery } from "@/components/puppy-gallery"
 import { puppies, reservationFormUrl } from "./puppies"
+import { ParentProfileLink } from "./parent-profile-link"
 import { getPuppyParentProfiles } from "./puppy-parents"
 import { LazyVideo } from "@/components/lazy-video"
 import {
@@ -242,7 +243,7 @@ export default function NosChiotsPage() {
                                                                 const iconClassName = parent.role === "Mère" ? "text-rose-500" : "text-sky-500"
 
                                                                 return (
-                                                                    <Link
+                                                                    <ParentProfileLink
                                                                         key={`${puppy.name}-${parent.role}-${parent.name}`}
                                                                         href={parent.href}
                                                                         className="group/parent flex min-w-0 items-center gap-2 rounded-lg border border-primary/10 bg-muted/25 p-2 transition hover:border-primary/25 hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -266,7 +267,7 @@ export default function NosChiotsPage() {
                                                                                 {parent.name}
                                                                             </span>
                                                                         </span>
-                                                                    </Link>
+                                                                    </ParentProfileLink>
                                                                 )
                                                             })}
                                                         </div>
@@ -327,7 +328,7 @@ export default function NosChiotsPage() {
                                         <h3 className="text-lg font-semibold">{litter.name}</h3>
                                         <div className="grid grid-cols-2 gap-3">
                                             {getPuppyParentProfiles(litter.parents).map((parent) => (
-                                                <Link key={parent.name} href={parent.href} className="group block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                                                <ParentProfileLink key={parent.name} href={parent.href} className="group block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                                                     <div className="relative aspect-square overflow-hidden rounded-lg bg-muted">
                                                         <Image
                                                             src={parent.image}
@@ -338,7 +339,7 @@ export default function NosChiotsPage() {
                                                         />
                                                     </div>
                                                     <span className="mt-2 block text-center text-sm font-medium group-hover:underline">{parent.name}</span>
-                                                </Link>
+                                                </ParentProfileLink>
                                             ))}
                                         </div>
                                     </CardContent>

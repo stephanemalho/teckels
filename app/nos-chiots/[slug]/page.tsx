@@ -23,6 +23,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { siteConfig } from "@/lib/seo-config";
 import { generateBreadcrumbSchema } from "@/lib/schema-generators";
+import { ParentProfileLink } from "../parent-profile-link";
 import { getPuppyParentProfiles } from "../puppy-parents";
 import { puppies, type Puppy } from "../puppies";
 import {
@@ -244,7 +245,7 @@ export default async function PuppyDetailPage({ params }: PuppyPageProps) {
                                             const iconClassName = parent.role === "Mère" ? "text-rose-500" : "text-sky-500";
 
                                             return (
-                                                <Link
+                                                <ParentProfileLink
                                                     key={`${puppy.name}-${parent.role}-${parent.name}`}
                                                     href={parent.href}
                                                     className="group flex min-w-0 items-center gap-3 rounded-2xl border border-primary/12 bg-background/72 p-3 transition hover:border-primary/30 hover:bg-primary/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -271,7 +272,7 @@ export default async function PuppyDetailPage({ params }: PuppyPageProps) {
                                                             {parent.description}
                                                         </span>
                                                     </span>
-                                                </Link>
+                                                </ParentProfileLink>
                                             );
                                         })}
                                     </div>
