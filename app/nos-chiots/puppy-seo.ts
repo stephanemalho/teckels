@@ -1,14 +1,6 @@
 import { siteConfig } from "@/lib/seo-config";
 import { type Puppy } from "./puppies";
 
-export function formatPuppyPrice(price: number, currency = "EUR") {
-    return new Intl.NumberFormat("fr-FR", {
-        style: "currency",
-        currency,
-        maximumFractionDigits: 0,
-    }).format(price);
-}
-
 export function getPuppySlug(name: string) {
     return name
         .trim()
@@ -62,28 +54,8 @@ export function getPuppyStatusLabel(puppy: Puppy) {
     return isFemale ? "Réservée" : "Réservé";
 }
 
-export function getPuppySchemaAvailability(puppy: Puppy) {
-    return getPuppyStatus(puppy) === "available"
-        ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock";
-}
-
-export function getPuppyPriceLabel(puppy: Puppy) {
-    if (typeof puppy.price === "number") {
-        return formatPuppyPrice(puppy.price, puppy.priceCurrency ?? "EUR");
-    }
-
-    return puppy.priceLabel ?? "Prix sur demande";
-}
-
 export function getPuppySeoDescription(puppy: Puppy) {
-    const price = typeof puppy.price === "number"
-        ? ` Prix : ${formatPuppyPrice(puppy.price, puppy.priceCurrency ?? "EUR")}.`
-        : puppy.priceLabel
-            ? ` Prix : ${puppy.priceLabel}.`
-            : "";
-
-    return `${puppy.name}, chiot teckel ${puppy.color.toLowerCase()} ${puppy.sexe.toLowerCase()} de l'élevage Exotic Perle Teckel. ${puppy.description}${price}`;
+    return `${puppy.name}, chiot teckel ${puppy.color.toLowerCase()} ${puppy.sexe.toLowerCase()} de l'élevage Exotic Perle Teckel. ${puppy.description}`;
 }
 
 export function getPuppyLastModified(puppy: Puppy) {
@@ -113,92 +85,36 @@ function getPuppyAdditionalProperties(puppy: Puppy) {
     ];
 }
 
-/** Identifiant du nœud JSON-LD généré par buildPuppyProductStructuredData. */
+/** Identifiant du nœud JSON-LD généré par buildPuppyPageStructuredData. */
 function getPuppyStructuredDataId(puppy: Puppy) {
     const url = getAbsolutePuppyUrl(puppy);
 
-    return typeof puppy.price === "number" ? `${url}#product` : `${url}#webpage`;
+    return `${url}#webpage`;
 }
 
-export function buildPuppyProductStructuredData(puppy: Puppy) {
+export function buildPuppyPageStructuredData(puppy: Puppy) {
     const url = getAbsolutePuppyUrl(puppy);
     const images = getPuppyImageUrls(puppy);
     const lastModified = getPuppyLastModified(puppy);
 
-    if (typeof puppy.price !== "number") {
-        return {
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            "@id": `${url}#webpage`,
-            name: `${puppy.name} - chiot teckel ${puppy.color}`,
-            description: puppy.description,
-            url,
-            primaryImageOfPage: images[0],
-            mainEntity: {
-                "@type": "Thing",
-                "@id": `${url}#puppy`,
-                name: `${puppy.name} - chiot teckel ${puppy.color}`,
-                description: puppy.description,
-                image: images,
-                category: "Chiot teckel",
-                additionalProperty: getPuppyAdditionalProperties(puppy),
-            },
-            ...(lastModified ? { dateModified: lastModified } : {}),
-        };
-    }
-
     return {
         "@context": "https://schema.org",
-        "@type": "Product",
-        "@id": `${url}#product`,
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
         name: `${puppy.name} - chiot teckel ${puppy.color}`,
         description: puppy.description,
         url,
-        image: images,
+        primaryImageOfPage: images[0],
+        mainEntity: {
+            "@type": "Thing",
+            "@id": `${url}#puppy`,
+            name: `${puppy.name} - chiot teckel ${puppy.color}`,
+            description: puppy.description,
+            image: images,
+            category: "Chiot teckel",
+            additionalProperty: getPuppyAdditionalProperties(puppy),
+        },
         ...(lastModified ? { dateModified: lastModified } : {}),
-        sku: `teckel-${getPuppySlug(puppy.name)}`,
-        category: "Chiot teckel",
-        brand: {
-            "@type": "Brand",
-            name: "Teckel",
-        },
-        manufacturer: {
-            "@type": "Organization",
-            name: siteConfig.name,
-            url: siteConfig.siteUrl,
-        },
-        additionalProperty: getPuppyAdditionalProperties(puppy),
-        offers: {
-            "@type": "Offer",
-            url,
-            price: puppy.price.toString(),
-            priceCurrency: puppy.priceCurrency ?? "EUR",
-            availability: getPuppySchemaAvailability(puppy),
-            itemCondition: "https://schema.org/NewCondition",
-            shippingDetails: {
-                "@type": "OfferShippingDetails",
-                shippingDestination: [
-                    {
-                        "@type": "DefinedRegion",
-                        addressCountry: "FR",
-                    },
-                ],
-                doesNotShip: true,
-            },
-            hasMerchantReturnPolicy: {
-                "@type": "MerchantReturnPolicy",
-                returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
-                applicableCountry: ["FR"],
-                name: "Pas de retour possible pour les animaux vivants",
-                description:
-                    "Les retours ne sont pas possibles pour les animaux vivants, sauf cas particulier étudié avec l'élevage dans l'intérêt du chiot.",
-            },
-            seller: {
-                "@type": "Organization",
-                name: siteConfig.name,
-                url: siteConfig.siteUrl,
-            },
-        },
     };
 }
 

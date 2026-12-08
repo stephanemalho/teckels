@@ -5,7 +5,6 @@ import type { Metadata } from "next";
 import {
     ArrowLeft,
     BadgeCheck,
-    Banknote,
     Calendar,
     Dog,
     Heart,
@@ -27,10 +26,9 @@ import { generateBreadcrumbSchema } from "@/lib/schema-generators";
 import { getPuppyParentProfiles } from "../puppy-parents";
 import { puppies, type Puppy } from "../puppies";
 import {
-    buildPuppyProductStructuredData,
+    buildPuppyPageStructuredData,
     getPuppyJpegImageSrc,
     getPuppyLastModified,
-    getPuppyPriceLabel,
     getPuppySeoDescription,
     getPuppySlug,
     getPuppyStatus,
@@ -123,7 +121,6 @@ export default async function PuppyDetailPage({ params }: PuppyPageProps) {
     const status = getPuppyStatus(puppy);
     const statusLabel = getPuppyStatusLabel(puppy);
     const isAvailable = status === "available";
-    const priceLabel = getPuppyPriceLabel(puppy);
     const parentProfiles = getPuppyParentProfiles(puppy.parents);
     const { previousPuppy, nextPuppy } = getAdjacentPuppies(puppy);
     const lastModified = getPuppyLastModified(puppy);
@@ -132,7 +129,7 @@ export default async function PuppyDetailPage({ params }: PuppyPageProps) {
         { name: "Nos chiots", url: siteConfig.pages.puppies },
         { name: puppy.name, url: getPuppyUrl(puppy) },
     ], `${siteConfig.siteUrl}${getPuppyUrl(puppy)}#breadcrumb`);
-    const productStructuredData = buildPuppyProductStructuredData(puppy);
+    const pageStructuredData = buildPuppyPageStructuredData(puppy);
 
     return (
         <>
@@ -142,7 +139,7 @@ export default async function PuppyDetailPage({ params }: PuppyPageProps) {
             />
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(productStructuredData) }}
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(pageStructuredData) }}
             />
 
             <main className="py-16">
@@ -214,7 +211,6 @@ export default async function PuppyDetailPage({ params }: PuppyPageProps) {
                                             { icon: BadgeCheck, label: "Format", value: puppy.size },
                                             { icon: ShieldCheck, label: "Pelage", value: puppy.ruler },
                                             { icon: Weight, label: "Poids", value: puppy.weight },
-                                            { icon: Banknote, label: "Prix", value: priceLabel },
                                             { icon: MapPin, label: "Remise", value: "Retrait à l'élevage uniquement, pour préserver les meilleures conditions de départ du chiot." },
                                         ].map((item) => {
                                             const Icon = item.icon;
@@ -232,6 +228,10 @@ export default async function PuppyDetailPage({ params }: PuppyPageProps) {
                                     </dl>
                                 </CardContent>
                             </Card>
+
+                            <Link href="/nos-chiots#tarifs" className="inline-block font-semibold text-primary underline underline-offset-2">
+                                Voir la grille des tarifs
+                            </Link>
 
                             {parentProfiles.length > 0 ? (
                                 <section className="space-y-4 rounded-2xl border border-primary/10 bg-background p-5">

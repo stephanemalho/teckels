@@ -15,7 +15,6 @@ import { getPuppyParentProfiles } from "./puppy-parents"
 import { LazyVideo } from "@/components/lazy-video"
 import {
     buildPuppyItemListStructuredData,
-    getPuppyPriceLabel,
     getPuppyStatus,
     getPuppyStatusLabel,
     getPuppyUrl,
@@ -134,7 +133,51 @@ export default function NosChiotsPage() {
                         <div className="w-24 h-1 bg-primary mx-auto rounded-full" aria-hidden="true" />
                     </section>
 
-                    <section className="my-12 rounded-3xl border border-primary/10 bg-muted/20 p-4 shadow-sm md:p-8">
+                    <nav aria-label="Navigation de la page Nos chiots" className="mb-6 flex justify-center border-b border-border">
+                        <Link href="#chiots" className="rounded-t-lg px-4 py-3 font-semibold hover:bg-muted">
+                            Les chiots
+                        </Link>
+                        <Link href="#tarifs" className="inline-flex items-center gap-2 rounded-t-lg bg-primary px-4 py-3 font-semibold text-primary-foreground hover:bg-primary/90">
+                            <Banknote className="h-4 w-4" aria-hidden="true" />
+                            Tarifs
+                        </Link>
+                    </nav>
+
+                    <section id="tarifs" aria-labelledby="titre-tarifs" className="scroll-mt-24 rounded-3xl border border-primary/15 bg-muted/20 p-4 md:p-8">
+                        <h2 id="titre-tarifs" className="text-2xl font-bold md:text-3xl">Tarifs de nos teckels</h2>
+                        <ul className="my-4 flex flex-wrap gap-2">
+                            <li><Badge variant="secondary">Mariage de parents kaninchen</Badge></li>
+                            <li><Badge variant="secondary">Mariage d’un père kaninchen et d’une mère naine</Badge></li>
+                        </ul>
+                        <table className="w-full border-separate border-spacing-0 overflow-hidden rounded-xl border border-border bg-background text-sm sm:text-base">
+                            <caption className="sr-only">Tarifs indicatifs par couleur de robe</caption>
+                            <thead className="bg-muted">
+                                <tr>
+                                    <th scope="col" className="px-3 py-2 text-left sm:px-4">Couleur de la robe</th>
+                                    <th scope="col" className="px-3 py-2 text-right sm:px-4">Tarif indicatif</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {[
+                                    { color: "Arlequin chocolat", price: "5 000 €" },
+                                    { color: "Arlequin silver", price: "4 500 €" },
+                                    { color: "Chocolat", price: "4 000 €" },
+                                    { color: "Noir et feu", price: "3 500 €" },
+                                    { color: "Fauve", price: "3 500 €" },
+                                ].map(({ color, price }) => (
+                                    <tr key={color}>
+                                        <th scope="row" className="border-t border-border px-3 py-2 text-left font-medium sm:px-4">{color}</th>
+                                        <td className="whitespace-nowrap border-t border-border px-3 py-2 text-right font-bold tabular-nums sm:px-4">{price}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                        <p className="mt-4 text-sm text-muted-foreground">
+                            Pour un tarif selon le format, la portée ou une autre robe, <Link href="/contact" className="font-semibold text-primary underline underline-offset-2">contactez-nous</Link>.
+                        </p>
+                    </section>
+
+                    <section id="chiots" className="scroll-mt-24 my-12 rounded-3xl border border-primary/10 bg-muted/20 p-4 shadow-sm md:p-8">
                         <div className="mb-8 max-w-3xl space-y-3">
                             <Badge variant="secondary" className="w-fit">
                                 Portée de Joy et Pixel - née le 17 septembre 2026
@@ -153,7 +196,6 @@ export default function NosChiotsPage() {
                                 const isReserved = status === "reserved"
                                 const statusLabel = getPuppyStatusLabel(puppy)
                                 const puppyUrl = getPuppyUrl(puppy)
-                                const priceTextClass = isReserved ? "text-muted-foreground line-through" : "text-primary"
                                 const parentProfiles = getPuppyParentProfiles(puppy.parents)
 
                                 return (
@@ -191,10 +233,6 @@ export default function NosChiotsPage() {
                                                         ) : (
                                                             <Badge className="bg-primary text-primary-foreground hover:bg-primary">Disponible</Badge>
                                                         )}
-                                                        <Badge variant="outline" className={priceTextClass}>
-                                                            <Banknote className="mr-1 h-4 w-4" aria-hidden="true" />
-                                                            {getPuppyPriceLabel(puppy)}
-                                                        </Badge>
                                                     </div>
 
                                                     {parentProfiles.length > 0 ? (

@@ -1,4 +1,5 @@
 import type { FAQItem } from "@/components/faq"
+import Link from "next/link"
 
 export const faqHome: FAQItem[] = [
   {
@@ -195,23 +196,7 @@ export const faqNosChiots: FAQItem[] = [
         </p>
 
         <p>
-          Le tarif d&apos;un teckel arlequin chocolat ou arlequin silver est de 5 000 €.
-        </p>
-
-        <p>
-          Le tarif d&apos;un teckel chocolat est de 4 000 €.
-        </p>
-
-        <p>
-          Le tarif d&apos;un teckel noir et feu est de 3 500 €.
-        </p>
-
-        <p>
-          Le tarif d&apos;un teckel fauve est de 3 500 €.
-        </p>
-
-        <p>
-          Les informations détaillées et le tarif précis sont indiqués sur chaque fiche de chiot.
+          Consultez la <Link href="/nos-chiots#tarifs" className="font-semibold text-primary underline underline-offset-2">grille des tarifs par couleur</Link>.
         </p>
       </div>
     ),

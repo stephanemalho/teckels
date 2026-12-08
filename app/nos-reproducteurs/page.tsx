@@ -2,7 +2,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { FAQSection } from "@/components/faq"
 import { faqReproducteurs } from "@/lib/faq-data"
-import { Dog, PawPrint, Ruler, Weight } from "lucide-react"
+import { Dna, Dog, PawPrint, Ruler, Weight } from "lucide-react"
 import { generateBreadcrumbSchema, generateFAQSchema, generateWebPageSchema } from "@/lib/schema-generators"
 import ImageCarousel from "@/components/client/carousel/ImageCarousel"
 import type { Metadata } from "next"
@@ -287,6 +287,13 @@ export default function NosChiotsPage() {
                                                         <span>{puppy.weight}</span>
                                                     </div>
                                                 </div> : null}
+                                            </div>
+                                            <div className="flex items-start gap-3 rounded-lg border border-primary/15 bg-background px-4 py-3 text-sm">
+                                                <Dna className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                                                <div>
+                                                    <p className="font-semibold">Tests ADN ANTAGENE réalisés</p>
+                                                    <p className="text-muted-foreground">PRA CORD 1</p>
+                                                </div>
                                             </div>
                                             <div className="flex flex-wrap gap-2">
                                                 {puppy.highlights.map((item) => (

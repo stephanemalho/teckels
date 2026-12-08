@@ -374,6 +374,7 @@ const puppiesUnsorted: Puppy[] = [
         highlights: ["Mâle", "Isabella", "Poil ras", "Format nain", "5 kg adulte estimé"],
         health: defaultHealth,
         price: 3000,
+        isReserved: true,
         images: puppyImages("AZUR", "azur", [
             "azur-12.jpeg",
             "azur-13.jpeg",
