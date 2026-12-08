@@ -1,6 +1,7 @@
+import { TeckelIcon } from "@/components/teckel-icon"
 import { FAQSection } from "@/components/faq"
 import { faqNosChiots } from "@/lib/faq-data"
-import { Banknote, Instagram, Mars, PawPrint, Sprout, Venus } from "lucide-react"
+import { Instagram, Mars, PawPrint, Sprout, Venus } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 import type { Metadata } from "next"
@@ -134,12 +135,13 @@ export default function NosChiotsPage() {
                         <div className="w-24 h-1 bg-primary mx-auto rounded-full" aria-hidden="true" />
                     </section>
 
-                    <nav aria-label="Navigation de la page Nos chiots" className="mb-6 flex justify-center border-b border-border">
-                        <Link href="#chiots" className="rounded-t-lg px-4 py-3 font-semibold hover:bg-muted">
+                    <nav aria-label="Navigation de la page Nos chiots" className="mb-6 flex justify-center gap-2 border-b border-border">
+                        <Link href="#chiots" className="inline-flex items-center gap-2 rounded-t-lg bg-sky-100 px-4 py-3 font-semibold text-sky-950 hover:bg-sky-200 dark:bg-sky-950 dark:text-sky-100 dark:hover:bg-sky-900">
+                            <TeckelIcon className="h-4 w-6 shrink-0" />
                             Les chiots
                         </Link>
-                        <Link href="#tarifs" className="inline-flex items-center gap-2 rounded-t-lg bg-primary px-4 py-3 font-semibold text-primary-foreground hover:bg-primary/90">
-                            <Banknote className="h-4 w-4" aria-hidden="true" />
+                        <Link href="#tarifs" className="inline-flex items-center gap-2 rounded-t-lg bg-amber-100 px-4 py-3 font-semibold text-amber-950 hover:bg-amber-200 dark:bg-amber-950 dark:text-amber-100 dark:hover:bg-amber-900">
+                            <TeckelIcon className="h-4 w-6 shrink-0" />
                             Tarifs
                         </Link>
                     </nav>

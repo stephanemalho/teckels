@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import Link from "next/link"
@@ -8,16 +8,8 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from 
 import { Menu } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-const navigation = [
-    { name: "Accueil", href: "/" },
-    { name: "Le teckel", href: "/le-teckel" },
-    { name: "L'élevage", href: "/presentation" },
-    { name: "Nos reproducteurs", href: "/nos-reproducteurs" },
-    { name: "Nos chiots", href: "/nos-chiots" },
-    { name: "Les conditions de vie", href: "/bien-etre-animal" },
-    { name: "Contact", href: "/contact" },
-    
-]
+import { navigation } from "./navigation-items"
+import { TeckelIcon } from "./teckel-icon"
 
 export function MobileNav() {
     const [isOpen, setIsOpen] = useState(false)
@@ -41,18 +33,22 @@ export function MobileNav() {
                     <SheetTitle>Menu de navigation</SheetTitle>
                     <SheetDescription>Liens principaux du site</SheetDescription>
                 </div>
-                <nav className="flex flex-col space-y-4 mt-8 p-4" aria-label="Navigation mobile">
+                <nav className="flex flex-col gap-2 mt-8 p-4" aria-label="Navigation mobile">
                     {navigation.map((item) => (
                         <Link
-                            key={item.name}
+                            key={item.href}
                             href={item.href}
                             onClick={() => setIsOpen(false)}
                             className={cn(
-                                "text-sm font-medium transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded px-2 py-1",
-                                pathname === item.href ? "text-primary" : "text-muted-foreground",
+                                "inline-flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-shadow hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                                item.color,
+                                pathname === item.href && "ring-1 ring-current",
                             )}
                             aria-current={pathname === item.href ? "page" : undefined}
                         >
+                            <span className="inline-flex h-7 w-9 shrink-0 items-center justify-center rounded-full bg-background/80">
+                                <TeckelIcon className="h-5 w-7" />
+                            </span>
                             {item.name}
                         </Link>
                     ))}
